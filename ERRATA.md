@@ -2,6 +2,10 @@
 
 Corrections to Fontana Mix 2026 are listed here. The performance log in `data/` is the record as exported and is not edited; where it carries an error, the error is noted below.
 
+## Fixed in v1.0.2 (r96)
+
+**5. Size of the box in the compositional diagram.** From r93 the diagram was meant to draw the three metric scale directives at their stated share of the plane. It scaled a small reference box that covered about 8.5% of the plane, so "dominant — fill 70–80% of plane" was drawn at about 13%, "mid-weight" at about 8.5% and "minor" at about 4%: the right order, but about six times too small. v1.0.2 draws them at 75%, 50% and 22% of the plane. A large box placed near an edge now runs off the frame, as a shape of that size placed there would. This is a change to the drawing only: the score, the suggested numbers and the log are unchanged, and the test results below are the same as for v1.0.1. The "bleed" box (its label states no size) and the plain box shown for "fragment" are drawn as before.
+
 ## Fixed in v1.0.1 (r95)
 
 **1. Hexagram table.** In v1.0.0, three of the 64 table entries were wrong:
@@ -31,6 +35,7 @@ v1.0.1 separates the two. The scale directive is again one draw from the main se
 - The log prints trigrams, not dice. Die values: ☰1 ☱2 ☲3 ☳4 ☴5 ☵6 ☶7 ☷8; the first symbol is the first die (upper trigram).
 - Up to r92, the score card's "CAST NO." counted casts since the page was loaded, not the performance's cast number. A screen showing "CAST NO. 8" during Session 12 of the published performance shows the log's Cast 22. From r94 the counter is restored to the performance count on reload.
 - Mark fields are not written to the log, so they cannot be checked for logged casts.
+- The "bleed" box is drawn at a fixed size; it runs off the frame only when the placement is near an edge.
 - The log's entry of 21 October 2026 records several test casts, made before a browser restart, that were not captured.
 
 ## How this was tested

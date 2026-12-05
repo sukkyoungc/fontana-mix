@@ -50,7 +50,7 @@ The log prints each cast's trigrams, not its dice. Each trigram corresponds to o
 
 The first symbol is the first die (upper trigram). To reproduce a cast, enter the two values in the physical-throw fields and press **enter**. For example, `☳☲` is 4 and 3.
 
-**Tested against the published log.** Re-entering the recorded dice into v1.0.1 reproduces the language, image and process selections, the placement principle and the rotation of all 23 logged casts, and the scale of every cast except the wording of the three that drew "fragment" (Casts 4, 21 and 22), which now carry suggested numbers. Casts 13 and 14 show corrected hexagram numbers. See [ERRATA.md](ERRATA.md). The test is in `tests/reproduce-log.js` and can be re-run by anyone.
+**Tested against the published log.** Re-entering the recorded dice into the current version (v1.0.1 onward) reproduces the language, image and process selections, the placement principle and the rotation of all 23 logged casts, and the scale of every cast except the wording of the three that drew "fragment" (Casts 4, 21 and 22), which now carry suggested numbers. Casts 13 and 14 show corrected hexagram numbers. See [ERRATA.md](ERRATA.md). The test is in `tests/reproduce-log.js` and can be re-run by anyone.
 
 What a reproduction does not return:
 
@@ -84,6 +84,7 @@ A version with editable vocabulary sheets, for practitioners who wish to configu
 
 ## Versions
 
+- **v1.0.2** (r96): the compositional diagram draws the metric scale directives at their stated share of the plane. Drawing only; scores unchanged. Details in [ERRATA.md](ERRATA.md).
 - **v1.0.1** (r95): corrects three cells of the hexagram table; restores the score sequence used for the published log, with the "fragment" numbers now derived independently; corrects the About panel's account of what the throw seeds. Details in [ERRATA.md](ERRATA.md).
 - **v1.0.0** (r94): first public release, 15 November 2026.
 

@@ -848,9 +848,12 @@ function renderCompDiagram(comp, present, large) {
   if (!comp) return `<div style="font-size:13px;color:#787878;font-style:italic;padding:8px 0">— cast to score composition —</div>`;
   const W=large?480:present?220:240, H=large?356:present?164:178, col="#7e9ec8";
   const cx=comp.x*W, cy=comp.y*H;
-  // Base box dimensions are the MID-WEIGHT (≈50% area) reference. r93: the box now
-  // resizes to the scored scale. Linear factor = sqrt(area / 0.5); bleed oversizes
-  // and is clipped to the frame; any other label draws the plain reference box.
+  // Metric directives draw the box at their stated share of the plane (v1.0.2): a box with
+  // the frame's proportions whose area is that share of the frame, so "dominant — fill
+  // 70–80% of plane" fills 75% of it. (r93–v1.0.1 scaled a small reference box that covered
+  // about 8.5% of the plane, so the drawn sizes were about six times too small.)
+  // bw0/bh0 remain the plain reference box: a placement marker for labels with no stated
+  // area, and the base of the bleed box, which is unchanged.
   const bw0=large?140:present?60:70, bh0=large?104:present?44:52;
   const spec = comp.scaleSpec || { kind:'metric', area:0.5 };
   const sw = large?2:1.2, swThin = large?1.2:0.6, dash = large?'6,4':'3,2';
@@ -864,9 +867,9 @@ function renderCompDiagram(comp, present, large) {
     clipDef = `<defs><clipPath id="${uid}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
     shape = `<g clip-path="url(#${uid})"><g transform="translate(${cx},${cy}) rotate(${comp.rotation})">${rectWithCross(bw,bh)}</g></g>`;
   } else {
-    // Metric: resize to area fraction. Plain label (no area): reference box.
-    const f = Math.sqrt((spec.area||0.5)/0.5);
-    shape = `<g transform="translate(${cx},${cy}) rotate(${comp.rotation})">${rectWithCross(bw0*f,bh0*f)}</g>`;
+    // Metric: the box's area is the stated share of the plane. Plain label (no area): reference box.
+    const bw = spec.area ? W*Math.sqrt(spec.area) : bw0, bh = spec.area ? H*Math.sqrt(spec.area) : bh0;
+    shape = `<g transform="translate(${cx},${cy}) rotate(${comp.rotation})">${rectWithCross(bw,bh)}</g>`;
   }
   const t1x=W/3,t2x=2*W/3,t1y=H/3,t2y=2*H/3;
   const gridLines = `<line x1="${t1x}" y1="0" x2="${t1x}" y2="${H}" stroke="#2a2a2a" stroke-width="0.8"/><line x1="${t2x}" y1="0" x2="${t2x}" y2="${H}" stroke="#2a2a2a" stroke-width="0.8"/><line x1="0" y1="${t1y}" x2="${W}" y2="${t1y}" stroke="#2a2a2a" stroke-width="0.8"/><line x1="0" y1="${t2y}" x2="${W}" y2="${t2y}" stroke="#2a2a2a" stroke-width="0.8"/>`;
@@ -2341,7 +2344,7 @@ setInterval(() => {
 
 // Single source of truth for the displayed version — the ONLY place the version
 // string lives. Set this to match the snapshot filename at each save.
-const FM_VERSION = 'r95';
+const FM_VERSION = 'r96';
 (function setVersionTags(){
   const a = document.getElementById('version-tag');
   const b = document.getElementById('about-version-tag');
